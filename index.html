@@ -30,6 +30,7 @@
         <li><a href="#chapter-2" class="nav-link">Chapter 2</a></li>
         <li><a href="#chapter-3" class="nav-link">Chapter 3</a></li>
         <li><a href="#chapter-4" class="nav-link">Chapter 4</a></li>
+        <li><a href="#ending" class="nav-link">Ending</a></li>
       </ul>
     </nav>
   </header>
@@ -38,8 +39,8 @@
 
     <!-- Hero -->
     <section class="hero" id="home">
-      <div class="hero-image-placeholder" aria-label="Image placeholder" role="img">
-        <!-- Image will be added here later -->
+      <div class="hero-image-placeholder" aria-label="Muối placeholder" role="img">
+        <span class="media-placeholder__label">Muối</span>
       </div>
       <div class="hero-content">
         <h1 class="hero-title">When Dogs Meet the City</h1>
@@ -55,7 +56,7 @@
       <div class="container">
         <div class="chapter-media-split">
           <div class="chapter-media-split__placeholder" aria-hidden="true">
-            <span class="media-placeholder__label">Image placeholder</span>
+            <span class="media-placeholder__label">Muối</span>
           </div>
           <span class="chapter-label">Chapter 1</span>
           <h2 class="section-title">An Arctic Breed in Hanoi's Heat</h2>
@@ -69,13 +70,19 @@
           <p>Adapting to Muối's needs has meant also changing Minh's own routine. "If you aren't willing to sacrifice your sleep and your electricity bill, buying an Arctic breed in this city is just cruel," he says. His experience suggests that in Hanoi, responsible ownership is shaped not only by the owner's commitment, but also the environment the dog must live in.</p>
           <div class="temperature-panel">
             <div class="temperature-controls">
-              <button type="button" class="temp-btn temp-btn--prev" id="temperaturePrev" aria-label="Previous temperature">‹</button>
-              <div class="temperature-meter temperature-meter--initial" id="temperatureMeter" role="img" aria-label="Temperature level chưa chọn"></div>
-              <button type="button" class="temp-btn temp-btn--next" id="temperatureNext" aria-label="Next temperature">›</button>
+              <div class="temperature-meter" id="temperatureMeter" role="img" aria-label="Temperature level not selected">
+                <div class="temperature-layer temperature-layer--initial"></div>
+                <div class="temperature-layer temperature-layer--low"></div>
+                <div class="temperature-layer temperature-layer--medium"></div>
+                <div class="temperature-layer temperature-layer--high"></div>
+                <button type="button" class="temp-zone temp-zone--low" data-temperature="low" aria-label="Show 20°C"></button>
+                <button type="button" class="temp-zone temp-zone--medium" data-temperature="medium" aria-label="Show 30°C"></button>
+                <button type="button" class="temp-zone temp-zone--high" data-temperature="high" aria-label="Show 40°C"></button>
+              </div>
             </div>
             <div class="temperature-info" id="temperatureInfo">
-              <p class="temp-value">Not selected</p>
-              <p class="temp-line">Press left/right to view temperature states.</p>
+              <p class="temp-value"></p>
+              <p class="temp-line">Tap the thermometer to change state</p>
               <p class="temp-line">&nbsp;</p>
               <p class="temp-line">&nbsp;</p>
             </div>
@@ -92,95 +99,152 @@
         <p class="timeline-intro">The barking immediately starts after the apartment door closes. Inside a small flat in Đống Đa District, the Toy Poodle named Bun runs swiftly between the sofa and the front door while neighbours on the other side of the wall hear every bark. For Linh Đan, Bun’s owner, noise complaints have become an unexpected part of university life.</p>
       </div>
 
-      <div class="container container--narrow">
-        <p>Like many young Hanoians, Linh Đan chose a Toy Poodle because of the breed's small size and friendly appearance. Yet their small size doesn’t mean they require less training than larger breeds. In reality, cramped living spaces can increase behavioural problems, affecting not only owners but also neighbours.</p>
-        <p><em>For Linh Đan, that misconception quickly became reality after bringing Bun home.</em></p>
-        <p>“People think, ‘Small creature, small responsibility,’” Linh Đan says. “Because he's tiny and fits into a backpack, owners assume he doesn't need strict boundaries.”</p>
-        <p>Bun's behaviour may suggest separation anxiety. Veterinary behaviourists explain that dogs left alone for long periods may bark excessively, pace or destroy household items, particularly when they lack sufficient exercise, mental stimulation or a predictable routine.</p>
-        <p>Bun suffered from separation anxiety, Linh Đan adds, and whenever I'm at university, he barks a lot. There are several complaints from neighbours about noise.</p>
-        <p>Experts emphasise that early socialisation, consistent routines and positive reinforcement training are essential for every dog breed. Small breeds may appear harmless, but without training, they can still develop habits that affect the community they are living in.</p>
-        <p>Linh Đan says many owners feel comfortable letting Toy Poodles roam off leash or skipping training because of their size. “But a small dog that isn't trained is still a public nuisance,” she says. They are also the most likely to be stepped on, hit by a motorbike or attacked by a larger dog because they are deemed not to require a leash.</p>
-        <p class="chapter-transition"><em>But responsibility isn't only about what happens inside the home.</em></p>
+      <div class="container">
+        <div class="chapter-media-split">
+          <div class="chapter-media-split__placeholder" aria-hidden="true">
+            <span class="media-placeholder__label">Bun</span>
+          </div>
+          <div>
+            <p>Like many young Hanoians, Linh Đan chose a Toy Poodle because of the breed's small size and friendly appearance. Yet their small size doesn’t mean they require less training than larger breeds. In reality, cramped living spaces can increase behavioural problems, affecting not only owners but also neighbours.</p>
+            <p><em>For Linh Đan, that misconception quickly became reality after bringing Bun home.</em></p>
+            <p>“People think, ‘Small creature, small responsibility,’” Linh Đan says. “Because he's tiny and fits into a backpack, owners assume he doesn't need strict boundaries.”</p>
+            <p>Bun's behaviour may suggest separation anxiety. Veterinary behaviourists explain that dogs left alone for long periods may bark excessively, pace or destroy household items, particularly when they lack sufficient exercise, mental stimulation or a predictable routine.</p>
+            <p>Bun suffered from separation anxiety, Linh Đan adds, and whenever I'm at university, he barks a lot. There are several complaints from neighbours about noise.</p>
+            <p>Experts emphasise that early socialisation, consistent routines and positive reinforcement training are essential for every dog breed. Small breeds may appear harmless, but without training, they can still develop habits that affect the community they are living in.</p>
+            <p>Linh Đan says many owners feel comfortable letting Toy Poodles roam off leash or skipping training because of their size. “But a small dog that isn't trained is still a public nuisance,” she says. They are also the most likely to be stepped on, hit by a motorbike or attacked by a larger dog because they are deemed not to require a leash.</p>
+          </div>
+        </div>
+      </div>
+      <div class="chapter-transition-block">
+        <p><em>But responsibility isn't only about what happens inside the home.</em></p>
       </div>
     </section>
 
     <!-- Chapter 3 -->
     <section class="section chapter" id="chapter-3">
-      <div class="container container--narrow">
-        <span class="chapter-label">Chapter 3</span>
-        <h2 class="section-title">The box office hasn't recovered</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.</p>
-      </div>
       <div class="container">
-        <div class="area-chart-placeholder">
-          <svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9D6638" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#9D6638" stop-opacity="0.05"/>
-              </linearGradient>
-            </defs>
-            <path d="M0,250 L80,230 L160,200 L240,180 L320,120 L400,200 L480,160 L560,140 L640,170 L720,150 L800,180 L800,300 L0,300 Z" fill="url(#areaFill)"/>
-            <path d="M0,250 L80,230 L160,200 L240,180 L320,120 L400,200 L480,160 L560,140 L640,170 L720,150 L800,180" fill="none" stroke="#9D6638" stroke-width="2"/>
-          </svg>
-          <div class="chart-axis">
-            <span>2000</span><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span>
+        <div class="chapter-media-split">
+          <div class="chapter-media-split__placeholder" aria-hidden="true">
+            <span class="media-placeholder__label">Bi</span>
+          </div>
+          <div>
+            <span class="chapter-label">Chapter 3</span>
+            <h2 class="section-title">Looking for Space</h2>
+            <p>Traffic begins filling the streets as Bi, a young Phú Quốc dog, pulls gently on his leash. Every morning, owner Quoc Anh searches for somewhere safe to let him stretch his legs. Instead of open fields, they're surrounded by motorbikes, parked cars and narrow footpaths shared with pedestrians.</p>
+            <p>Unlike many imported breeds, Phú Quốc dogs are naturally adapted to Vietnam's tropical climate. Their short coats cope well with heat and humidity, but their athletic build and hunting instincts mean they need far more than a short walk around the block. In a densely populated city like Hanoi, finding safe places where energetic dogs can run freely has become an increasing challenge.</p>
+            <p><em>For Quoc Anh, the problem isn't the breed—it's the city.</em></p>
+            <p>“Climate-wise, he's a tank,” Quoc Anh says. “He handles the heat beautifully, but these dogs don't just want a casual stroll. They need to run, dig and use their brains.”</p>
+            <p>Hanoi's rapid urbanisation has transformed open land into roads, buildings and residential developments, leaving fewer green spaces for both residents and their pets. Researchers have found that shrinking vegetation not only contributes to hotter urban temperatures but also reduces opportunities for outdoor recreation. Unlike many major cities, Hanoi has few dedicated dog parks where owners can safely exercise active breeds off leash.</p>
+            <p>“Trying to give him enough exercise on a crowded sidewalk next to heavy traffic is incredibly stressful,” Quoc Anh says.</p>
+            <p>Quoc Anh's experience reflects advice from veterinary organisations, which recommend regular physical exercise and mental stimulation for active breeds. Without enough opportunities to explore and run, energetic dogs are more likely to become frustrated or develop unwanted behaviours.</p>
+            <p>“When people see a Corgi or a Poodle, they immediately want to pet it,” Quoc Anh says. “But when they see my dog, they assume he's dangerous, even though he's trained and always on a leash.”</p>
+            <p>Although Bi is naturally suited to Vietnam's climate, Quoc Anh believes responsible ownership extends beyond choosing the right breed. “Most of our walks are spent avoiding motorbikes instead of enjoying them.” His experience suggests that meeting a dog's needs depends not only on the owner's efforts, but also on whether the city provides enough space for both people and their pets to live well.</p>
+            <p><strong>Interactive:</strong> You have 45 minutes before work.</p>
+            <p><strong>Where would you walk Bi?</strong></p>
           </div>
         </div>
-        <p class="chart-note container--narrow">Note: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Chart placeholder.</p>
+      </div>
+      <div class="container">
+        <div class="map-placeholder map-placeholder--grid">
+          <article class="map-option map-option--park">
+            <div class="map-option__image-placeholder" aria-hidden="true">
+              Image placeholder
+            </div>
+            <div class="map-option__tag map-option__tag--park">Park</div>
+            <h3>🌳 Small Park</h3>
+            <ul>
+              <li class="map-option__positive">✔ Trees</li>
+              <li class="map-option__positive">✔ Shade</li>
+              <li class="map-option__warning">⚠ Dogs stay on leash</li>
+              <li class="map-option__warning">⚠ Crowded</li>
+            </ul>
+          </article>
+          <article class="map-option map-option--sidewalk">
+            <div class="map-option__image-placeholder" aria-hidden="true">
+              Image placeholder
+            </div>
+            <div class="map-option__tag map-option__tag--sidewalk">Sidewalk</div>
+            <h3>🚦 Sidewalk</h3>
+            <ul>
+              <li class="map-option__warning">⚠ Traffic</li>
+              <li class="map-option__warning">⚠ Motorbikes</li>
+              <li class="map-option__warning">⚠ Constant stopping</li>
+            </ul>
+          </article>
+          <article class="map-option map-option--residential">
+            <div class="map-option__image-placeholder" aria-hidden="true">
+              Image placeholder
+            </div>
+            <div class="map-option__tag map-option__tag--residential">Residential</div>
+            <h3>🏢 Residential streets</h3>
+            <ul>
+              <li class="map-option__warning">⚠ Few distractions</li>
+              <li class="map-option__warning">⚠ Limited room to run</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="container container--narrow">
+        <p class="chapter-summary chapter-summary--small">Were any of these ideal? No</p>
+        <p class="chapter-summary chapter-summary--small">That's the challenge Quoc Anh faces every day.</p>
+      </div>
+      <div class="chapter-transition-block chapter-transition-strong">
+        <p><em>Different breeds. Different problems.</em></p>
+        <p><em>But one question remains.</em></p>
       </div>
     </section>
 
     <!-- Chapter 4 -->
-    <section class="section chapter section--split" id="chapter-4">
-      <div class="container">
+    <section class="section chapter" id="chapter-4">
+      <div class="container container--narrow">
         <span class="chapter-label">Chapter 4</span>
-        <h2 class="section-title">Mergers result in substantial rise in debt</h2>
-        <div class="split-charts">
-          <div class="mini-chart">
-            <h3>Lorem A</h3>
-            <div class="mini-bars">
-              <div class="mini-bar" style="--h: 60%"></div>
-              <div class="mini-bar" style="--h: 80%"></div>
-              <div class="mini-bar" style="--h: 95%"></div>
-              <div class="mini-bar" style="--h: 70%"></div>
-            </div>
-            <span class="mini-label">'16 &nbsp; '20 &nbsp; '25</span>
-          </div>
-          <div class="mini-chart">
-            <h3>Lorem B</h3>
-            <div class="mini-bars">
-              <div class="mini-bar" style="--h: 30%"></div>
-              <div class="mini-bar" style="--h: 50%"></div>
-              <div class="mini-bar" style="--h: 75%"></div>
-              <div class="mini-bar" style="--h: 65%"></div>
-            </div>
-            <span class="mini-label">'16 &nbsp; '20 &nbsp; '25</span>
-          </div>
-          <div class="mini-chart">
-            <h3>Lorem C</h3>
-            <div class="mini-bars">
-              <div class="mini-bar mini-bar--accent" style="--h: 20%"></div>
-              <div class="mini-bar mini-bar--accent" style="--h: 45%"></div>
-              <div class="mini-bar mini-bar--accent" style="--h: 70%"></div>
-              <div class="mini-bar mini-bar--accent" style="--h: 85%"></div>
-            </div>
-            <span class="mini-label">'16 &nbsp; '20 &nbsp; '25</span>
-          </div>
+        <h2 class="section-title">So…What Responsible Ownership Really Means?</h2>
+        <p>After meeting three dog owners with three very different dogs within the same city, the big picture becomes clearer: Responsible ownership isn’t a general checklist. It can be altered depending on the breed and living environment.</p>
+        <p>Dr. Nguyễn Xuân Sơn, an urban sociologist and consultant for animal welfare initiatives in Southeast Asia, says many first-time owners choose dogs based solely on appearance without fully understanding the breed's needs. As Hanoi continues to urbanise, he argues that responsible ownership means changing in accordance not only to the dog, but also to the environment around it.</p>
+        <p><strong>Have these stories changed your mind?</strong></p>
+      </div>
+      <div class="container">
+        <div class="chapter-cards" id="chapterCards">
+          <button type="button" class="chapter-card" data-card="1" data-state="initial">
+            <h3 class="chapter-card__title">❌ "Small dogs don't need training."</h3>
+            <p class="chapter-card__body">Tap to reveal Reality.</p>
+          </button>
+          <button type="button" class="chapter-card" data-card="2" data-state="initial">
+            <h3 class="chapter-card__title">❌ "Native breeds are easy because they're built for Vietnam."</h3>
+            <p class="chapter-card__body">Tap to reveal Reality.</p>
+          </button>
+          <button type="button" class="chapter-card" data-card="3" data-state="initial">
+            <h3 class="chapter-card__title">❌ "A Samoyed's coat should be shaved in summer."</h3>
+            <p class="chapter-card__body">Tap to reveal Reality.</p>
+          </button>
+          <button type="button" class="chapter-card" data-card="4" data-state="initial">
+            <h3 class="chapter-card__title">❌ "Responsible ownership is the same for every dog."</h3>
+            <p class="chapter-card__body">Tap to reveal Reality.</p>
+          </button>
         </div>
-        <div class="container container--narrow">
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. The current deal, valued at lorem ipsum, would result in the creation of substantial debt for the combined entity. Nulla facilisi morbi tempus iaculis urna id volutpat lacus laoreet non.</p>
+      </div>
+      <div class="container container--narrow">
+        <p class="chapter-summary">The stories of Muối, Bun and Bi show that raising a dog responsibly is no longer simply about feeding, affection or veterinary care. In Hanoi, responsible ownership is shaped by the city's hot and humid climate, shrinking green spaces and confined buildings.</p>
+        <p class="chapter-summary">Choosing the right breed is only the beginning. The greater challenge is adapting to the environment that both owner and dog call home.</p>
+      </div>
+    </section>
+
+    <section class="section section--ending" id="ending">
+      <div class="container container--narrow">
+        <span class="chapter-label">Ending</span>
+        <p>As the sun rises over Hanoi, the streets begin to fill with motorbikes, commuters and the day's growing heat. Minh clips Muối's leash back onto the hook by the door after another walk finishes before most people have even woken up.</p>
+        <p>"If you aren't willing to sacrifice your sleep and your electricity bill," Minh says, "buying an Arctic breed in this city is just cruel."</p>
+      </div>
+      <div class="container container--narrow">
+        <div class="chapter-media-split chapter-media-split--centered">
+          <div class="chapter-media-split__placeholder" aria-hidden="true">
+            <span class="media-placeholder__label">Muối</span>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>Lorem ipsum dolor sit amet · Chart placeholder · Sources: Lorem, Ipsum, Dolor</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>

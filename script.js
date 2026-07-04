@@ -129,31 +129,27 @@
 
   const temperatureMeter = document.getElementById('temperatureMeter');
   const temperatureInfo = document.getElementById('temperatureInfo');
-  const temperaturePrev = document.getElementById('temperaturePrev');
-  const temperatureNext = document.getElementById('temperatureNext');
+  const temperatureZones = document.querySelectorAll('.temp-zone');
+  const temperatureLayers = document.querySelectorAll('.temperature-layer');
 
   const temperatureStates = ['initial', 'low', 'medium', 'high'];
   const temperatureLabels = {
     initial: {
-      className: 'temperature-meter--initial',
-      value: 'Not selected',
-      lines: ['Press left/right to view temperature states.', '', ''],
+      value: '',
+      lines: ['Tap the thermometer to change state', '', ''],
       ariaLabel: 'Not selected temperature state',
     },
     low: {
-      className: 'temperature-meter--low',
       value: '20°C',
       lines: ['Comfortable walk', 'Low risk', 'Bring water'],
       ariaLabel: '20°C Comfortable walk Low risk Bring water',
     },
     medium: {
-      className: 'temperature-meter--medium',
       value: '30°C',
       lines: ['Walk before sunrise/after sunset', 'Heavy panting', 'Hot pavement'],
       ariaLabel: '30°C Walk before sunrise/after sunset Heavy panting Hot pavement',
     },
     high: {
-      className: 'temperature-meter--high',
       value: '40°C',
       lines: ['Avoid walks', 'Heatstroke risk', 'Burned paw pads', 'Emergency'],
       ariaLabel: '40°C Avoid walks Heatstroke risk Burned paw pads Emergency',
@@ -167,41 +163,131 @@
     const state = temperatureStates[index];
     const config = temperatureLabels[state];
 
-    temperatureMeter.classList.remove('temperature-meter--low', 'temperature-meter--medium', 'temperature-meter--high');
-    temperatureMeter.classList.add(config.className);
+    temperatureLayers.forEach((layer) => {
+      layer.classList.toggle('is-active', layer.classList.contains(`temperature-layer--${state}`));
+    });
     temperatureMeter.setAttribute('aria-label', `Temperature level: ${config.value}`);
 
-    temperatureInfo.querySelector('.temp-value').textContent = config.value;
+    const valueElement = temperatureInfo.querySelector('.temp-value');
+    if (valueElement) {
+      valueElement.textContent = config.value || '';
+    }
+
     const lines = temperatureInfo.querySelectorAll('.temp-line');
     lines.forEach((line, lineIndex) => {
       line.textContent = config.lines[lineIndex] || '';
+      line.style.fontWeight = state === 'initial' ? '700' : '400';
     });
-
-    if (temperaturePrev) {
-      temperaturePrev.disabled = index === 0;
-    }
-    if (temperatureNext) {
-      temperatureNext.disabled = index === temperatureStates.length - 1;
-    }
   }
 
-  if (temperaturePrev) {
-    temperaturePrev.addEventListener('click', () => {
-      if (currentTemperatureIndex > 0) {
-        currentTemperatureIndex -= 1;
+  temperatureZones.forEach((zone) => {
+    zone.addEventListener('click', () => {
+      const nextIndex = temperatureStates.indexOf(zone.dataset.temperature);
+      if (nextIndex >= 0) {
+        currentTemperatureIndex = nextIndex;
         updateTemperature(currentTemperatureIndex);
       }
     });
+  });
+
+  const chapterCards = document.querySelectorAll('.chapter-card');
+  const cardStates = {
+    1: 'initial',
+    2: 'initial',
+    3: 'initial',
+    4: 'initial',
+  };
+
+  const cardDefinitions = {
+    1: {
+      initial: {
+        title: '❌ "Small dogs don\'t need training."',
+        body: 'Tap to reveal Reality.',
+      },
+      reality: {
+        title: '✔ Reality',
+        body: 'Every breed needs training. Small breeds still require socialisation, exercise and consistent boundaries. Without them, behavioural issues such as excessive barking or separation anxiety can develop.',
+      },
+      story: {
+        title: '📖 Bun\'s story',
+        body: 'Linh Đan discovered that living in a small apartment made Bun\'s separation anxiety impossible to ignore, turning what seemed like a "small problem" into a challenge shared with her neighbours. <a href="#chapter-2">Back to Chapter 2</a>',
+      },
+    },
+    2: {
+      initial: {
+        title: '❌ "Native breeds are easy because they\'re built for Vietnam."',
+        body: 'Tap to reveal Reality.',
+      },
+      reality: {
+        title: '✔ Reality',
+        body: 'Although native breeds are well adapted to the climate, many remain highly energetic dogs that require regular exercise and mental stimulation.',
+      },
+      story: {
+        title: '📖 Bi\'s story',
+        body: 'For Quoc Anh, the biggest challenge isn\'t Bi\'s breed—it\'s finding enough safe space in Hanoi for him to run. <a href="#chapter-3">Back to Chapter 3</a>',
+      },
+    },
+    3: {
+      initial: {
+        title: '❌ "A Samoyed\'s coat should be shaved in summer."',
+        body: 'Tap to reveal Reality.',
+      },
+      reality: {
+        title: '✔ Reality',
+        body: 'Veterinary organisations generally advise against shaving healthy double-coated breeds. Instead, owners should reduce heat exposure by providing shade, fresh water and avoiding outdoor activity during the hottest parts of the day.',
+      },
+      story: {
+        title: '📖 Muối\'s story',
+        body: 'Rather than changing Muối\'s coat, Minh changed his own routine—walking before sunrise and after dark. <a href="#chapter-1">Back to Chapter 1</a>',
+      },
+    },
+    4: {
+      initial: {
+        title: '❌ "Responsible ownership is the same for every dog."',
+        body: 'Tap to reveal Reality.',
+      },
+      reality: {
+        title: '✔ Reality',
+        body: 'Muối needs protection from extreme heat. Bun needs behavioural training. Bi needs room to exercise. It depends on matching a dog\'s needs with the realities of the city it lives in.',
+      },
+    },
+  };
+
+  function renderCard(cardId) {
+    const card = document.querySelector(`.chapter-card[data-card="${cardId}"]`);
+    if (!card) return;
+
+    const state = cardStates[cardId];
+    const config = cardDefinitions[cardId][state] || cardDefinitions[cardId].reality;
+
+    card.querySelector('.chapter-card__title').textContent = config.title;
+    card.querySelector('.chapter-card__body').innerHTML = config.body;
+    card.classList.remove('card--initial', 'card--reality', 'card--story');
+    card.classList.add(`card--${state}`);
+    card.dataset.state = state;
   }
 
-  if (temperatureNext) {
-    temperatureNext.addEventListener('click', () => {
-      if (currentTemperatureIndex < temperatureStates.length - 1) {
-        currentTemperatureIndex += 1;
-        updateTemperature(currentTemperatureIndex);
-      }
+  chapterCards.forEach((card) => {
+    const cardId = Number(card.dataset.card);
+    card.addEventListener('click', () => {
+      const nextState = cardStates[cardId] === 'initial'
+        ? 'reality'
+        : cardStates[cardId] === 'reality' && cardId <= 3
+          ? 'story'
+          : cardStates[cardId];
+
+      if (nextState === cardStates[cardId]) return;
+      card.classList.add('chapter-card--fading');
+
+      setTimeout(() => {
+        cardStates[cardId] = nextState;
+        renderCard(cardId);
+        card.classList.remove('chapter-card--fading');
+      }, 180);
     });
-  }
+
+    renderCard(Number(card.dataset.card));
+  });
 
   updateTemperature(currentTemperatureIndex);
 })();
