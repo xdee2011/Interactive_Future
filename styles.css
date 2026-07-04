@@ -337,6 +337,11 @@ a {
   margin: 0 auto 1.5rem;
 }
 
+.chapter-media-split--right .chapter-media-split__placeholder {
+  float: right;
+  margin: 0 0 1rem clamp(1.25rem, 3vw, 2rem);
+}
+
 .chapter-media-split > .section-title {
   margin-bottom: 1.25rem;
 }
